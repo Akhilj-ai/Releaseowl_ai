@@ -31,7 +31,7 @@ print("Accepted records:", len(accepted))
 print("Rejected records:", len(rejected))
 
 for item in rejected:
-    print(item["i"]["id"],":", item["reasons"])
+    print(item["records"]["id"],":", item["reasons"])
 
 #task-4
 
