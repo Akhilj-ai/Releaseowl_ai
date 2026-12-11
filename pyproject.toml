@@ -1,7 +1,7 @@
 [project]
 name = "ass"
 version = "0.1.0"
-description = "Add your description here"
+description = "Assignmant completed sir, and to run this use uv commands"
 readme = "README.md"
 authors = [
     { name = "Akhilj-ai", email = "dondapatisri5@gmail.com" }

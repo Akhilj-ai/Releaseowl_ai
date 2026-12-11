@@ -44,28 +44,28 @@ Environment variables (`.env`):
 .venv/bin/python demo_tasks_17_to_25.py
 ```
 
-## Example API Requests
+## API Requests
 
 Health check:
 ```bash
-curl -s http://127.0.0.1:8000/health
+curl -s http://127.0.0.1:8000/health #health url
 ```
 
 Ingest records:
 ```bash
-curl -s -X POST http://127.0.0.1:8000/records \
+curl -s -X POST http://127.0.0.1:8000/records \ #records url
   -H "Content-Type: application/json" \
   -d '[{"id":"SF99","source":"Salesforce","title":"SSO timeout","status":"In Progress","priority":"High","created_at":"2026-12-01T10:00:00","resolved_at":null,"owner_changes":4,"category":"Access Management"}]'
 ```
 
 Filter and paginate records:
 ```bash
-curl -s "http://127.0.0.1:8000/records?source=Jira&status=open&limit=5&offset=0"
+curl -s "http://127.0.0.1:8000/records?source=Jira&status=open&limit=5&offset=0" #after filtering and pagination
 ```
 
 Run analysis and read findings:
 ```bash
-curl -s -X POST "http://127.0.0.1:8000/runs?reference_date=2026-12-09T00:00:00%2B00:00"
+curl -s -X POST "http://127.0.0.1:8000/runs?reference_date=2026-12-09T00:00:00%2B00:00" #after run analysis
 curl -s http://127.0.0.1:8000/runs/<run_id>/findings
 ```
 
@@ -79,3 +79,11 @@ Changing `HANDOFF_THRESHOLD` from `3` to `5` (or passing `handoff_threshold=5`) 
 - `connector.py` reads config from env vars and calls `mock_api.py` instead of a live network API.
 - `main.py` runs as a top-level script for tasks 2-10, catches `FileExistsError` instead of `FileNotFoundError`, and reads `item["record"]["id"]` while `validate.py` stores `"records"`.
 - `GET /records` in `api.py` reads directly from `data/sample_records.json` and returns the sliced length as `total_records`.
+
+
+**For README.md and some files, i use 
+Chatgpt-- for information
+antigravity-- for error resolving 
+claude-- for finally testing and deploy**
+
+And Thank you Sir for giving me this opportunity to showcase my skills. And with This Assignment I Learned many things like real world development, testing, deployment etc.**
