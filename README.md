@@ -81,9 +81,9 @@ Changing `HANDOFF_THRESHOLD` from `3` to `5` (or passing `handoff_threshold=5`) 
 - `GET /records` in `api.py` reads directly from `data/sample_records.json` and returns the sliced length as `total_records`.
 
 
-**For README.md and some files, i use 
-Chatgpt-- for information
-antigravity-- for error resolving 
+**For README.md and some files, i used 
+Chatgpt-- for information,
+antigravity-- for error resolving, 
 claude-- for finally testing and deploy**
 
-And Thank you Sir for giving me this opportunity to showcase my skills. And with This Assignment I Learned many things like real world development, testing, deployment etc.**
+And Thank you Sir for giving me this opportunity to showcase my skills. And with This Assignment I Learned many things like real world development, testing, deployment etc.**# Releaseowl_ai
