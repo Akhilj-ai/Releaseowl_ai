@@ -1,0 +1,26 @@
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases and local artifacts
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/
+.quit
+SELECT
