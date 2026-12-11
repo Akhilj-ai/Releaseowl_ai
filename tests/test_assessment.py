@@ -68,8 +68,8 @@ class MemoryLogHandler(logging.Handler):
         super().__init__()
         self.messages = []
 
-    def emit(self, record):
-        self.messages.append(self.format(record))
+    def emit(self, i):
+        self.messages.append(self.format(i))
 
 
 def make_record(

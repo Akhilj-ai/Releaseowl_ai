@@ -5,6 +5,6 @@ def average_owner_changes(records):
         return 0.0
 
     total = 0
-    for record in records:
-        total += record["owner_changes"]
+    for i in records:
+        total += i["owner_changes"]
     return total / len(records)

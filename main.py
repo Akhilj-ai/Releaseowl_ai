@@ -31,7 +31,7 @@ print("Accepted records:", len(accepted))
 print("Rejected records:", len(rejected))
 
 for item in rejected:
-    print(item["record"]["id"],":", item["reasons"])
+    print(item["i"]["id"],":", item["reasons"])
 
 #task-4
 
@@ -61,8 +61,8 @@ print("Duplicate records:",len(duplicates))
 
 print("Duplicate detqils:")
 
-for record in duplicates:
-    print(record["source"], "-" , record["id"])
+for i in duplicates:
+    print(i["source"], "-" , i["id"])
 
 #task-6
 

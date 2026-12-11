@@ -7,15 +7,15 @@ def remove_duplicates(records):
 
     seen = set()
 
-    for record in records:
+    for i in records:
 
-        key = (record["source"], record["id"]) 
+        key = (i["source"], i["id"])
 
         if key not in seen:
             seen.add(key)
-            unique_records.append(record)
+            unique_records.append(i)
 
         else:
-            duplicates.append(record)
+            duplicates.append(i)
 
     return unique_records, duplicates

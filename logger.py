@@ -7,15 +7,15 @@ from config import get_external_api_token, get_log_level
 
 
 class SensitiveDataFilter(logging.Filter):
-    def filter(self, record):
-        msg = record.getMessage()
+    def filter(self, i):
+        msg = i.getMessage()
         token = get_external_api_token()
         if token and token in msg:
             msg = msg.replace(token, "[REDACTED]")
         msg = re.sub(r"(Bearer\s+)\S+", r"\1[REDACTED]", msg, flags=re.IGNORECASE)
-        if msg != record.getMessage():
-            record.msg = msg
-            record.args = ()
+        if msg != i.getMessage():
+            i.msg = msg
+            i.args = ()
         return True
 
 
