@@ -80,8 +80,6 @@ def init_db(db_path=None):
 
 
 #task-17
-# When the same (source, id) arrives again, update the existing row in place
-# so status/resolved_at changes are reflected without creating duplicates.
 def insert_records(records, db_path=None):
     connection = get_connection(db_path=db_path)
     inserted = 0

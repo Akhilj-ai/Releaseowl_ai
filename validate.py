@@ -14,21 +14,21 @@ required_fields = [
 ]
 
 def validate_records(records):
-    accepted = [] #how many accpected (like all fields and reasons are crct)
-    rejected = [] #how many rejected (like having a negative owner_changer or missing required fields)
+    accepted = []
+    rejected = []
 
     for i in records:
         reasons = []
 
-        for field in required_fields:  # req fields checking
+        for field in required_fields:
             if field not in i or i[field] is None:
                 reasons.append(f"Missing required field: {field}")
 
-        if "source" in i:  # source checking
+        if "source" in i:
             if i["source"] not in Allowed_sources:
                 reasons.append("Invalid source name")
 
-        if "created_at" in i:  # checking created time and resloved time(timestamps)
+        if "created_at" in i:
             try:
                 datetime.fromisoformat(
                     i["created_at"].replace("Z","+00:00")
@@ -36,7 +36,7 @@ def validate_records(records):
             except (ValueError, AttributeError):
                 reasons.append("Invalid created_at timestamp")
 
-        if "owner_changes" in i:  # checking owner changes 
+        if "owner_changes" in i:
             try:
                 if (
                     isinstance(i["owner_changes"], bool)

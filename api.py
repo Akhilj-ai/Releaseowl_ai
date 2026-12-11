@@ -50,9 +50,9 @@ def get_records(
 
     records.sort(key= lambda i: (i["source"], i["id"]))
 
-    total = len(records)   #total records before pagonation
+    total = len(records)
 
-    records = records[offset:offset + limit]  #pagination
+    records = records[offset:offset + limit]
 
     return {
         "total_records": len(records),

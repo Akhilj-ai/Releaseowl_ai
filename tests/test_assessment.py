@@ -113,7 +113,6 @@ class TestSupportService(unittest.TestCase):
         self.env_patcher.stop()
         self.temp_dir.cleanup()
 
-    # Expected: valid records pass validation and Closed/In Progress normalize to resolved/open.
     def test_valid_input(self):
         records = [
             make_record("A1", "Salesforce", "Closed", resolved_at="2026-12-08T12:00:00"),
@@ -127,7 +126,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(unknown, [])
         self.assertEqual([r["status"] for r in normalized], ["resolved", "open"])
 
-    # Expected: malformed created_at timestamp is rejected with 'Invalid created_at timestamp'.
     def test_invalid_timestamp(self):
         records = [make_record("BAD-1", "ServiceNow", created_at="not-a-timestamp")]
         accepted, rejected = validate_records(records)
@@ -136,8 +134,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(len(rejected), 1)
         self.assertIn("Invalid created_at timestamp", rejected[0]["reasons"])
 
-    # Expected: same (source, id) deduplicates to 1; same id across different sources stays 2;
-    # importing twice into SQLite keeps 2 rows and updates status in place.
     def test_duplicate_handling_and_safe_reimport(self):
         records = [
             make_record("ID-1", "Salesforce", "open"),
@@ -167,7 +163,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(count, 2)
         self.assertEqual(sf_row, ("resolved", "2026-12-08T15:00:00", 2))
 
-    # Expected: importing sample_records.json twice keeps exactly 19 rows in SQLite.
     def test_repeated_sample_import(self):
         first = save_validated_records("data/sample_records.json", db_path=self.db_path)
         second = save_validated_records("data/sample_records.json", db_path=self.db_path)
@@ -182,7 +177,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(second, (19, 2, 1))
         self.assertEqual(count, 19)
 
-    # Expected: empty lists return empty outputs, 0 percentage, 0.0 average, and 0 findings.
     def test_empty_input(self):
         self.assertEqual(validate_records([]), ([], []))
         self.assertEqual(normalize_status([]), ([], []))
@@ -195,7 +189,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(run_result["findings_count"], 0)
         self.assertEqual(run_result["findings"], [])
 
-    # Expected: at threshold=3, 3 is not flagged and 4+ is flagged; at threshold=5, only 6 is flagged.
     def test_exact_handoff_threshold(self):
         records = [
             make_record("H3", "Jira", owner_changes=3),
@@ -212,7 +205,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual([r["id"] for r in flagged_5], ["H6"])
         self.assertEqual(pct_5, 25.0)
 
-    # Expected: two runs keep separate run_ids and findings; unknown run returns None / HTTP 404.
     def test_run_isolation_and_findings_endpoint(self):
         run1_records = [make_record("R1-1", "Jira", status="Open", owner_changes=5, category="Network")]
         run2_records = [
@@ -237,7 +229,6 @@ class TestSupportService(unittest.TestCase):
         status_404, _ = anyio.run(send_asgi_request, "GET", "/runs/missing-run/findings")
         self.assertEqual(status_404, 404)
 
-    # Expected: SQL queries return open counts per source, top 5 owner_changes, and Access Management (9).
     def test_three_sql_queries(self):
         save_validated_records("data/sample_records.json", db_path=self.db_path)
 
@@ -258,7 +249,6 @@ class TestSupportService(unittest.TestCase):
             [{"category": "Access Management", "record_count": 9}],
         )
 
-    # Expected: [] -> 0.0, [4] -> 4.0, [1, 2, 6] -> 3.0.
     def test_average_owner_changes(self):
         self.assertEqual(average_owner_changes([]), 0.0)
         self.assertEqual(average_owner_changes([{"owner_changes": 4}]), 4.0)
@@ -267,7 +257,6 @@ class TestSupportService(unittest.TestCase):
             3.0,
         )
 
-    # Expected: env settings load dynamically; logs contain 401 and run_id but never token or title payload.
     def test_config_and_safe_logging(self):
         self.assertEqual(get_db_path(), self.db_path)
         self.assertEqual(get_external_api_url(), "https://test-api.local/records")
@@ -302,7 +291,6 @@ class TestSupportService(unittest.TestCase):
             for lgr, h in handlers:
                 lgr.removeHandler(h)
 
-    # Expected: connector gathers 6 records over 3 pages; 401 does not retry; 429 and timeout retry.
     def test_connector_pagination_and_retries(self):
         records = fetch_all_records()
         self.assertEqual(len(records), 6)
@@ -322,7 +310,6 @@ class TestSupportService(unittest.TestCase):
                 fetch_page_with_retry(1, failure="timeout", max_retries=2)
             self.assertEqual(fn.call_count, 3)
 
-    # Expected: /health 200, POST /records returns 1 accepted / 1 rejected, POST /runs + GET findings 200.
     def test_api_endpoints(self):
         status_h, body_h = anyio.run(send_asgi_request, "GET", "/health")
         self.assertEqual(status_h, 200)
@@ -347,7 +334,6 @@ class TestSupportService(unittest.TestCase):
         self.assertEqual(status_f, 200)
         self.assertEqual({f["type"] for f in body_f["findings"]}, {"aging_work", "handoff_friction"})
 
-    # Expected: changing handoff threshold from 3 to 5 drops handoff findings on sample data from 4 to 0.
     def test_walkthrough_threshold_3_to_5(self):
         with open("data/sample_records.json", "r", encoding="utf-8") as f:
             sample = json.load(f)["records"]

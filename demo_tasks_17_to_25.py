@@ -1,4 +1,11 @@
-#task-17 to #task-25 demo runner
+#task-17
+#task-18
+#task-19
+#task-20
+#task-22
+#task-23
+#task-24
+#task-25
 
 import json
 import tempfile

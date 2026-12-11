@@ -7,7 +7,7 @@ def remove_duplicates(records):
 
     seen = set()
 
-    for record in records: #one record after one
+    for record in records:
 
         key = (record["source"], record["id"]) 
 

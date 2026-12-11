@@ -3,7 +3,7 @@
 def generate_summary(records):
     total_records = len(records)
 
-    open_records = 0 #giving counter 0 
+    open_records = 0
     resolved_records = 0
 
     source_counts = {}
